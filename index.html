@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Dana Ta'awun — Yayasan Dzu Nuuroin</title>
+<meta name="description" content="Laporan transparansi penggunaan dana donasi ta'awun Yayasan Dzu Nuuroin, periode Juli 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EC;
+    --paper-card:#FFFFFF;
+    --ink:#1E2A24;
+    --ink-soft:#5B685F;
+    --emerald:#0F6E5C;
+    --emerald-deep:#0B4F42;
+    --gold:#B98F3F;
+    --rust:#A8502F;
+    --line:#DCD5C0;
+    --line-soft:#EAE5D6;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(30,42,36,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+    opacity:.6;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:56px 24px 80px;
+  }
+
+  /* HEADER */
+  header{
+    text-align:center;
+    margin-bottom:44px;
+    animation:fadeUp .7s ease both;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--emerald-deep);
+    background:rgba(15,110,92,0.08);
+    border:1px solid rgba(15,110,92,0.2);
+    padding:6px 14px;
+    border-radius:99px;
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(32px, 6vw, 46px);
+    line-height:1.08;
+    margin:20px 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .period{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .period strong{color:var(--ink);font-weight:600;}
+
+  /* LEDGER CARD */
+  .ledger{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px;
+    box-shadow:0 1px 2px rgba(30,42,36,0.04), 0 12px 32px -20px rgba(30,42,36,0.25);
+    animation:fadeUp .7s ease .1s both;
+  }
+  .ledger-inner{
+    border:1px dashed var(--line);
+    border-radius:9px;
+    padding:28px 24px;
+  }
+  .ledger-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:13px 0;
+    border-bottom:1px solid var(--line-soft);
+    gap:16px;
+  }
+  .row:last-of-type{border-bottom:none;}
+  .row .label{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .row .op{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold);
+    font-weight:600;
+    font-size:13px;
+  }
+  .row .value{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+    font-size:16px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .row.in .value{color:var(--emerald-deep);}
+  .row.out .value{color:var(--rust);}
+  .row.result{
+    margin-top:6px;
+    padding-top:18px;
+    border-top:2px solid var(--ink);
+    border-bottom:none;
+  }
+  .row.result .label{
+    color:var(--ink);
+    font-weight:600;
+    font-size:15px;
+  }
+  .row.result .value{
+    font-size:24px;
+    font-weight:600;
+    color:var(--emerald-deep);
+  }
+
+  .note-inline{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:14px 2px 0;
+    font-style:italic;
+  }
+
+  /* SECTION HEADS */
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:52px 0 18px;
+  }
+  .section-head .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    background:rgba(185,143,63,0.12);
+    border:1px solid rgba(185,143,63,0.3);
+    border-radius:6px;
+    padding:3px 8px;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:21px;
+    margin:0;
+  }
+  .section-head .line{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* DETAIL TABLE */
+  .detail{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    animation:fadeUp .7s ease .15s both;
+  }
+  .detail-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:6px 16px;
+    padding:18px 22px;
+    border-bottom:1px solid var(--line-soft);
+    align-items:center;
+  }
+  .detail-row:last-child{border-bottom:none;}
+  .detail-row .name{
+    font-size:15px;
+    font-weight:500;
+  }
+  .detail-row .amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    font-weight:600;
+    color:var(--rust);
+    font-variant-numeric:tabular-nums;
+  }
+  .bar-track{
+    grid-column:1 / -1;
+    height:7px;
+    background:var(--line-soft);
+    border-radius:99px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    border-radius:99px;
+    background:linear-gradient(90deg, var(--rust), var(--gold));
+    width:0%;
+    transition:width 1.1s cubic-bezier(.22,.9,.32,1);
+  }
+  .detail-row .pct{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .detail-total{
+    display:flex;
+    justify-content:space-between;
+    padding:16px 22px;
+    background:var(--paper);
+    font-weight:600;
+  }
+  .detail-total .amount{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* SUMMARY CARDS */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    animation:fadeUp .7s ease .2s both;
+  }
+  .card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 16px;
+    text-align:left;
+  }
+  .card .k{
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .card .v{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:18px;
+    font-weight:600;
+    margin-top:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .card.masuk .v{color:var(--emerald-deep);}
+  .card.keluar .v{color:var(--rust);}
+  .card.saldo .v{color:var(--gold);}
+
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr;}
+  }
+
+  /* METHOD NOTE */
+  .method{
+    margin-top:36px;
+    padding:18px 20px;
+    border-left:3px solid var(--gold);
+    background:rgba(185,143,63,0.07);
+    border-radius:0 10px 10px 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .method strong{color:var(--ink);}
+  .method code{
+    font-family:'IBM Plex Mono', monospace;
+    background:rgba(30,42,36,0.06);
+    padding:1px 6px;
+    border-radius:4px;
+    color:var(--ink);
+    font-size:12.5px;
+  }
+
+  /* FOOTER / STAMP */
+  footer{
+    margin-top:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:20px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .footer-text{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    max-width:400px;
+  }
+  .footer-text .updated{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:block;
+    margin-top:6px;
+  }
+
+  .stamp{
+    width:104px;
+    height:104px;
+    flex-shrink:0;
+    transform:rotate(-9deg);
+    opacity:.92;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow"><span class="dot"></span>Laporan Keuangan · Dana Ta'awun</span>
+    <h1>Yayasan Dzu Nuuroin</h1>
+    <p class="period">Periode <strong>Juli 2026</strong> — diperbarui hingga hari berjalan</p>
+  </header>
+
+  <div class="ledger">
+    <div class="ledger-inner">
+      <p class="ledger-title">
+        <span>Buku Kas — Ringkasan</span>
+        <span>IDR</span>
+      </p>
+
+      <div class="row">
+        <span class="label">Saldo awal</span>
+        <span class="value" data-count="5443500">Rp 5.443.500</span>
+      </div>
+
+      <div class="row in">
+        <span class="label"><span class="op">+</span> Dana masuk</span>
+        <span class="value" data-count="0">Rp 0</span>
+      </div>
+
+      <div class="row out">
+        <span class="label"><span class="op">–</span> Total pengeluaran</span>
+        <span class="value" data-count="2370000">Rp 2.370.000</span>
+      </div>
+
+      <div class="row result">
+        <span class="label">Saldo kas saat ini</span>
+        <span class="value" data-count="3073500">Rp 3.073.500</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card masuk">
+      <div class="k">Dana Masuk</div>
+      <div class="v">Rp 0</div>
+    </div>
+    <div class="card keluar">
+      <div class="k">Pengeluaran</div>
+      <div class="v">Rp 2.370.000</div>
+    </div>
+    <div class="card saldo">
+      <div class="k">Saldo Akhir</div>
+      <div class="v">Rp 3.073.500</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="idx">01</span>
+    <h2>Rincian Pengeluaran</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="detail">
+    <div class="detail-row">
+      <span class="name">Ta'lim Rutin</span>
+      <span class="amount">Rp 1.650.000</span>
+      <div class="bar-track"><div class="bar-fill" style="width:69.6%"></div></div>
+      <span class="pct">69,6% dari total pengeluaran</span>
+      <span></span>
+    </div>
+    <div class="detail-row">
+      <span class="name">Santunan Warga</span>
+      <span class="amount">Rp 720.000</span>
+      <div class="bar-track"><div class="bar-fill" style="width:30.4%"></div></div>
+      <span class="pct">30,4% dari total pengeluaran</span>
+      <span></span>
+    </div>
+    <div class="detail-total">
+      <span>Total Pengeluaran</span>
+      <span class="amount">Rp 2.370.000</span>
+    </div>
+  </div>
+ 
+  <footer>
+    <div class="footer-text">
+      Laporan ini disusun untuk keterbukaan penggunaan dana ta'awun Yayasan Dzu Nuuroin
+      kepada donatur dan warga. Pertanyaan atau koreksi dapat disampaikan langsung kepada bendahara yayasan.
+      <span class="updated" id="updated-label"></span>
+    </div>
+    <svg class="stamp" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#0F6E5C" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="47" fill="none" stroke="#0F6E5C" stroke-width="1" stroke-dasharray="2 3"/>
+      <path id="stampCircle" fill="none" d="M 60,60 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
+      <text font-family="IBM Plex Mono, monospace" font-size="8.4" letter-spacing="2" fill="#0F6E5C">
+        <textPath href="#stampCircle" startOffset="2%">YAYASAN DZU NUUROIN · DANA TA'AWUN ·</textPath>
+      </text>
+      <text x="60" y="56" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="22" fill="#0F6E5C">DN</text>
+      <text x="60" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.5" fill="#B98F3F">TRANSPARAN</text>
+    </svg>
+  </footer>
+
+</div>
+
+<script>
+  // Format angka ke Rupiah
+  function formatRupiah(n){
+    return 'Rp ' + n.toLocaleString('id-ID');
+  }
+
+  // Animasi hitung naik untuk nilai ledger
+  function animateCount(el){
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const duration = 900;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = formatRupiah(val);
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = formatRupiah(target);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    if(prefersReduced){
+      el.textContent = formatRupiah(parseInt(el.getAttribute('data-count'),10));
+    } else {
+      animateCount(el);
+    }
+  });
+
+  if(!prefersReduced){
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.bar-fill').forEach(b=>{
+        const w = b.style.width;
+        b.style.width = '0%';
+        requestAnimationFrame(()=> requestAnimationFrame(()=>{ b.style.width = w; }));
+      });
+    });
+  }
+
+  // Tanggal diperbarui
+  const updatedLabel = document.getElementById('updated-label');
+  const today = new Date();
+  const opts = { day:'numeric', month:'long', year:'numeric' };
+  updatedLabel.textContent = 'Diperbarui: ' + today.toLocaleDateString('id-ID', opts);
+</script>
+
+</body>
+</html>
