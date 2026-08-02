@@ -231,6 +231,26 @@
     display:block;
     margin-top:2px;
   }
+  .badge{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.03em;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:99px;
+    margin-top:5px;
+  }
+  .badge.dakwah{
+    color:var(--emerald-deep);
+    background:rgba(15,110,92,0.1);
+    border:1px solid rgba(15,110,92,0.25);
+  }
+  .badge.humas{
+    color:var(--gold);
+    background:rgba(185,143,63,0.12);
+    border:1px solid rgba(185,143,63,0.3);
+  }
   .detail-row .amount{
     font-family:'IBM Plex Mono', monospace;
     font-size:15px;
@@ -429,21 +449,21 @@
 
   <div class="detail">
     <div class="detail-row">
-      <span class="name">Ta'lim Rutin</span>
+      <span class="name">Ta'lim Rutin<span class="badge dakwah">Bidang Dakwah</span></span>
       <span class="amount">Rp 1.650.000</span>
       <div class="bar-track"><div class="bar-fill" style="width:61.8%"></div></div>
       <span class="pct">61,8% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
-      <span class="name">Santunan Warga</span>
+      <span class="name">Santunan Warga<span class="badge humas">Bidang Humas &amp; Sosial</span></span>
       <span class="amount">Rp 720.000</span>
       <div class="bar-track"><div class="bar-fill" style="width:27.0%"></div></div>
       <span class="pct">27,0% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
-      <span class="name">Konsumsi Kerja Bakti<span class="date">2 Agustus 2026</span></span>
+      <span class="name">Konsumsi Kerja Bakti<span class="date">2 Agustus 2026</span><span class="badge humas">Bidang Humas &amp; Sosial</span></span>
       <span class="amount">Rp 300.000</span>
       <div class="bar-track"><div class="bar-fill" style="width:11.2%"></div></div>
       <span class="pct">11,2% dari total pengeluaran</span>
