@@ -82,8 +82,8 @@
   h1{
     font-family:'Fraunces', serif;
     font-weight:600;
-    font-size:clamp(32px, 6vw, 46px);
-    line-height:1.08;
+    font-size:clamp(28px, 8vw, 46px);
+    line-height:1.1;
     margin:20px 0 8px;
     letter-spacing:-0.01em;
   }
@@ -93,6 +93,13 @@
     margin:0;
   }
   .period strong{color:var(--ink);font-weight:600;}
+  .thanks{
+    max-width:480px;
+    margin:14px auto 0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
 
   /* LEDGER CARD */
   .ledger{
@@ -326,6 +333,16 @@
     .cards{grid-template-columns:1fr;}
   }
 
+  @media (max-width:380px){
+    .wrap{padding:36px 16px 60px;}
+    .ledger-inner{padding:20px 16px;}
+    .row .value{font-size:14px;}
+    .row.result .value{font-size:20px;}
+    .detail-row{padding:16px 16px;}
+    .detail-row .amount{font-size:14px;}
+    .thanks{font-size:13px;}
+  }
+
   /* METHOD NOTE */
   .method{
     margin-top:36px;
@@ -395,6 +412,7 @@
     <span class="eyebrow"><span class="dot"></span>Laporan Keuangan · Dana Ta'awun</span>
     <h1>Yayasan Dzu Nuuroin</h1>
     <p class="period">Periode <strong>Juli–Agustus 2026</strong> — diperbarui hingga hari berjalan</p>
+    <p class="thanks">Dengan penuh rasa syukur, kami ucapkan terima kasih atas kepercayaan dan kedermawanan Bapak/Ibu donatur. Setiap rupiah yang diamanahkan kami kelola dengan penuh kehati-hatian.</p>
   </header>
 
   <div class="ledger">
@@ -479,8 +497,9 @@
  
   <footer>
     <div class="footer-text">
-      Laporan ini disusun untuk keterbukaan penggunaan dana ta'awun Yayasan Dzu Nuuroin
-      kepada donatur dan warga. Pertanyaan atau koreksi dapat disampaikan langsung kepada bendahara yayasan.
+      Laporan ini kami susun sebagai bentuk pertanggungjawaban dan keterbukaan atas amanah dana ta'awun yang telah Bapak/Ibu titipkan kepada Yayasan Dzu Nuuroin. Insyaallah setiap dana disalurkan tepat sasaran, dan kepercayaan yang diberikan senantiasa kami jaga sebaik-baiknya. Barakallahu fiikum atas kepedulian dan kedermawanannya.
+      <br><br>
+      Pertanyaan atau koreksi dapat disampaikan langsung kepada bendahara yayasan.
       <span class="updated" id="updated-label"></span>
     </div>
   </footer>
