@@ -173,6 +173,9 @@
     font-weight:600;
     color:var(--emerald-deep);
   }
+  .row.result.negative .value{
+    color:var(--rust);
+  }
 
   .note-inline{
     font-size:12px;
@@ -434,12 +437,12 @@
 
       <div class="row out">
         <span class="label"><span class="op">–</span> Total pengeluaran</span>
-        <span class="value" data-count="12453000">Rp 12.453.000</span>
+        <span class="value" data-count="15303000">Rp 15.303.000</span>
       </div>
 
-      <div class="row result">
+      <div class="row result negative">
         <span class="label">Saldo kas saat ini</span>
-        <span class="value" data-count="2590500">Rp 2.590.500</span>
+        <span class="value" data-count="-259500">Rp -259.500</span>
       </div>
     </div>
   </div>
@@ -453,11 +456,11 @@
     </div>
     <div class="card keluar">
       <div class="k">Pengeluaran</div>
-      <div class="v">Rp 12.453.000</div>
+      <div class="v">Rp 15.303.000</div>
     </div>
-    <div class="card saldo">
+    <div class="card saldo" style="border-color:var(--rust);">
       <div class="k">Saldo Akhir</div>
-      <div class="v">Rp 2.590.500</div>
+      <div class="v" style="color:var(--rust);">– Rp 259.500</div>
     </div>
   </div>
 
@@ -471,27 +474,27 @@
     <div class="detail-row">
       <span class="name">Ta'lim Rutin<span class="badge dakwah">Bidang Dakwah</span></span>
       <span class="amount">Rp 6.503.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:52.2%"></div></div>
-      <span class="pct">52,2% dari total pengeluaran</span>
+      <div class="bar-track"><div class="bar-fill" style="width:42.5%"></div></div>
+      <span class="pct">42,5% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
       <span class="name">Santunan<span class="badge humas">Bidang Humas &amp; Sosial</span></span>
-      <span class="amount">Rp 5.650.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:45.4%"></div></div>
-      <span class="pct">45,4% dari total pengeluaran</span>
+      <span class="amount">Rp 8.500.000</span>
+      <div class="bar-track"><div class="bar-fill" style="width:55.5%"></div></div>
+      <span class="pct">55,5% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
       <span class="name">Konsumsi Kerja Bakti<span class="date">2 Agustus 2026</span><span class="badge humas">Bidang Humas &amp; Sosial</span></span>
       <span class="amount">Rp 300.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:2.4%"></div></div>
-      <span class="pct">2,4% dari total pengeluaran</span>
+      <div class="bar-track"><div class="bar-fill" style="width:2.0%"></div></div>
+      <span class="pct">2,0% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-total">
       <span>Total Pengeluaran</span>
-      <span class="amount">Rp 12.453.000</span>
+      <span class="amount">Rp 15.303.000</span>
     </div>
   </div>
  
