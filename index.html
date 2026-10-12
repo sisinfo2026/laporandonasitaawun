@@ -344,6 +344,8 @@
     .detail-row{padding:16px 16px;}
     .detail-row .amount{font-size:14px;}
     .thanks{font-size:13px;}
+    .bank{padding:18px 16px;}
+    .bank .num{font-size:19px;}
   }
 
   /* METHOD NOTE */
@@ -365,6 +367,74 @@
     color:var(--ink);
     font-size:12.5px;
   }
+
+
+  /* REKENING DONASI */
+  .bank{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    animation:fadeUp .7s ease .25s both;
+  }
+  .bank-item + .bank-item{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--line-soft);
+  }
+  .bank .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .bank .acc{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:6px;
+  }
+  .bank .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:22px;
+    font-weight:600;
+    color:var(--emerald-deep);
+    letter-spacing:.04em;
+    word-break:break-all;
+  }
+  .bank .holder{
+    font-size:14.5px;
+    margin-top:2px;
+    color:var(--ink);
+  }
+  .bank .holder strong{font-weight:600;}
+  .bank .contact{
+    font-size:15px;
+    margin-top:6px;
+    font-weight:500;
+  }
+  .bank .contact a{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--emerald-deep);
+    text-decoration:none;
+    border-bottom:1px dashed var(--emerald);
+  }
+  .copy-btn{
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--emerald-deep);
+    background:rgba(15,110,92,0.08);
+    border:1px solid rgba(15,110,92,0.25);
+    border-radius:99px;
+    padding:8px 16px;
+    min-height:36px;
+    cursor:pointer;
+  }
+  .copy-btn:active{background:rgba(15,110,92,0.18);}
 
   /* FOOTER / STAMP */
   footer{
@@ -414,7 +484,7 @@
   <header>
     <span class="eyebrow"><span class="dot"></span>Laporan Keuangan · Dana Ta'awun</span>
     <h1>Yayasan Dzu Nuuroin</h1>
-    <p class="period">Periode <strong>Juli–September 2026</strong> — diperbarui hingga hari berjalan</p>
+    <p class="period">Periode <strong>Juli–Oktober 2026</strong> — diperbarui hingga hari berjalan</p>
     <p class="thanks">Dengan penuh rasa syukur, kami ucapkan terima kasih atas kepercayaan dan kedermawanan Bapak/Ibu donatur. Setiap rupiah yang diamanahkan kami kelola dengan penuh kehati-hatian.</p>
   </header>
 
@@ -437,12 +507,12 @@
 
       <div class="row out">
         <span class="label"><span class="op">–</span> Total pengeluaran</span>
-        <span class="value" data-count="15643000">Rp 15.643.000</span>
+        <span class="value" data-count="20833000">Rp 20.833.000</span>
       </div>
 
       <div class="row result">
         <span class="label">Saldo kas saat ini</span>
-        <span class="value" data-count="12036500">Rp 12.036.500</span>
+        <span class="value" data-count="6846500">Rp 6.846.500</span>
       </div>
     </div>
   </div>
@@ -456,11 +526,11 @@
     </div>
     <div class="card keluar">
       <div class="k">Pengeluaran</div>
-      <div class="v">Rp 15.643.000</div>
+      <div class="v">Rp 20.833.000</div>
     </div>
     <div class="card saldo">
       <div class="k">Saldo Akhir</div>
-      <div class="v">Rp 12.036.500</div>
+      <div class="v">Rp 6.846.500</div>
     </div>
   </div>
 
@@ -473,31 +543,52 @@
   <div class="detail">
     <div class="detail-row">
       <span class="name">Ta'lim Rutin<span class="badge dakwah">Bidang Dakwah</span></span>
-      <span class="amount">Rp 6.853.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:43.8%"></div></div>
-      <span class="pct">43,8% dari total pengeluaran</span>
+      <span class="amount">Rp 9.353.000</span>
+      <div class="bar-track"><div class="bar-fill" style="width:44.9%"></div></div>
+      <span class="pct">44,9% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
       <span class="name">Santunan<span class="badge humas">Bidang Humas &amp; Sosial</span></span>
-      <span class="amount">Rp 8.490.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:54.3%"></div></div>
-      <span class="pct">54,3% dari total pengeluaran</span>
+      <span class="amount">Rp 11.180.000</span>
+      <div class="bar-track"><div class="bar-fill" style="width:53.7%"></div></div>
+      <span class="pct">53,7% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-row">
       <span class="name">Konsumsi Kerja Bakti<span class="date">2 Agustus 2026</span><span class="badge humas">Bidang Humas &amp; Sosial</span></span>
       <span class="amount">Rp 300.000</span>
-      <div class="bar-track"><div class="bar-fill" style="width:1.9%"></div></div>
-      <span class="pct">1,9% dari total pengeluaran</span>
+      <div class="bar-track"><div class="bar-fill" style="width:1.4%"></div></div>
+      <span class="pct">1,4% dari total pengeluaran</span>
       <span></span>
     </div>
     <div class="detail-total">
       <span>Total Pengeluaran</span>
-      <span class="amount">Rp 15.643.000</span>
+      <span class="amount">Rp 20.833.000</span>
     </div>
   </div>
  
+  <div class="section-head">
+    <span class="idx">02</span>
+    <h2>Rekening Donasi Ta'awun</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="bank">
+    <div class="bank-item">
+      <div class="k">Rekening BCA</div>
+      <div class="acc">
+        <span class="num" id="rek-num">6170997202</span>
+        <button type="button" class="copy-btn" id="copy-btn">Salin nomor</button>
+      </div>
+      <div class="holder">a.n. <strong>Yayasan Dzu Nuuroin</strong></div>
+    </div>
+    <div class="bank-item">
+      <div class="k">Konfirmasi Transfer</div>
+      <div class="contact">Bpk. Saiful Islam · <a href="https://wa.me/6282257810701">0822-5781-0701</a></div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-text">
       Laporan ini kami susun sebagai bentuk pertanggungjawaban dan keterbukaan atas amanah dana ta'awun yang telah Bapak/Ibu titipkan kepada Yayasan Dzu Nuuroin. Insyaallah setiap dana disalurkan tepat sasaran, dan kepercayaan yang diberikan senantiasa kami jaga sebaik-baiknya. Barakallahu fiikum atas kepedulian dan kedermawanannya.
@@ -556,6 +647,18 @@
   const today = new Date();
   const opts = { day:'numeric', month:'long', year:'numeric' };
   updatedLabel.textContent = 'Diperbarui: ' + today.toLocaleDateString('id-ID', opts);
+
+  // Salin nomor rekening
+  const copyBtn = document.getElementById('copy-btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', ()=>{
+      const num = document.getElementById('rek-num').textContent.trim();
+      const done = ()=>{ copyBtn.textContent = 'Tersalin ✓'; setTimeout(()=>{ copyBtn.textContent = 'Salin nomor'; }, 2000); };
+      try{
+        navigator.clipboard.writeText(num).then(done).catch(()=>{});
+      }catch(e){}
+    });
+  }
 </script>
 
 </body>
